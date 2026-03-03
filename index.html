@@ -3,558 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Sirisha</title>
+    <title>Portfolio</title>
     <style>
-        * {
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa; /* Off-white background */
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f8f8;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        nav {
-            background-color: #fff;
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            z-index: 100;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: #0066cc;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
-            padding: 6rem 2rem;
-            text-align: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            color: #1a1a1a;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: #666;
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background-color: #0066cc;
+        header {
+            background-color: #343a40; /* Dark background for hero section */
             color: white;
-            text-decoration: none;
+            text-align: center;
+            padding: 50px 0;
+        }
+        section {
+            padding: 20px;
+            margin: 20px;
+            border: 1px solid #ccc;
             border-radius: 5px;
-            transition: background-color 0.3s ease;
-            font-weight: 600;
+            background-color: white;
         }
-
-        .cta-button:hover {
-            background-color: #0052a3;
-        }
-
-        /* About Section */
-        .about {
-            background-color: #fff;
-            padding: 4rem 2rem;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            color: #1a1a1a;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background-color: #0066cc;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-            color: #555;
-            line-height: 1.8;
-        }
-
-        /* Skills Section */
-        .skills {
-            background-color: #f8f8f8;
-            padding: 4rem 2rem;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .skill-card {
-            background-color: #fff;
-            padding: 2rem;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .skill-card h3 {
-            color: #0066cc;
-            margin-bottom: 1rem;
-        }
-
-        /* Projects Section */
-        .projects {
-            background-color: #fff;
-            padding: 4rem 2rem;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background-color: #f8f8f8;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-        }
-
-        .project-image {
-            background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-            font-size: 1rem;
-        }
-
-        .project-content {
-            padding: 2rem;
-        }
-
-        .project-content h3 {
-            color: #1a1a1a;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-content p {
-            color: #666;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .tag {
-            background-color: #e8f0ff;
-            color: #0066cc;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .project-links a {
-            color: #0066cc;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        .project-links a:hover {
-            color: #0052a3;
-        }
-
-        /* Certifications Section */
-        .certifications {
-            background-color: #f8f8f8;
-            padding: 4rem 2rem;
-        }
-
-        .certification-item {
-            background-color: #fff;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid #0066cc;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            border-radius: 4px;
-        }
-
-        .certification-item h3 {
-            color: #1a1a1a;
-            margin-bottom: 0.5rem;
-        }
-
-        .certification-item p {
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        /* Education Section */
-        .education {
-            background-color: #fff;
-            padding: 4rem 2rem;
-        }
-
-        .education-item {
-            background-color: #f8f8f8;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            border-left: 4px solid #0066cc;
-        }
-
-        .education-item h3 {
-            color: #1a1a1a;
-            margin-bottom: 0.3rem;
-        }
-
-        .education-item p {
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            color: #0066cc;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        .contact-link:hover {
-            color: #0052a3;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 45px;
-            height: 45px;
-            background-color: #0066cc;
-            color: white;
-            border-radius: 50%;
-            text-decoration: none;
-            transition: background-color 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background-color: #0052a3;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #1a1a1a;
-            color: #fff;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .contact-info {
-                flex-direction: column;
-                gap: 1rem;
-            }
+        h2 {
+            color: #343a40;
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <ul>
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-        <h1>Sirisha</h1>
-        <p>Fresh Graduate | Aspiring Software Developer | Passionate About Learning</p>
-        <a href="#contact" class="cta-button">Get In Touch</a>
-    </section>
+<header>
+    <h1>Welcome to My Portfolio</h1>
+    <p>Your future begins here</p>
+</header>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <p>
-                I am a fresh graduate with a passion for software development and technology. I'm enthusiastic about learning new technologies and solving real-world problems through code. With a strong foundation in computer science fundamentals, I'm eager to contribute my skills and grow as a developer.
-            </p>
-        </div>
-    </section>
+<section id="about">
+    <h2>About Me</h2>
+    <p>Write a brief introduction about yourself, your interests, and your career goals.</p>
+</section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Languages</h3>
-                <p>Python, JavaScript, Java, C++</p>
-            </div>
-            <div class="skill-card">
-                <h3>Web Development</h3>
-                <p>HTML, CSS, React, Node.js</p>
-            </div>
-            <div class="skill-card">
-                <h3>Databases</h3>
-                <p>MySQL, MongoDB, PostgreSQL</p>
-            </div>
-            <div class="skill-card">
-                <h3>Tools & Platforms</h3>
-                <p>Git, GitHub, VS Code, Linux</p>
-            </div>
-        </div>
-    </section>
+<section id="skills">
+    <h2>Skills</h2>
+    <ul>
+        <li>Skill 1</li>
+        <li>Skill 2</li>
+        <li>Skill 3</li>
+        <li>Skill 4</li>
+    </ul>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-grid">
-            <!-- Project 1 -->
-            <div class="project-card">
-                <div class="project-image">Project Image 1</div>
-                <div class="project-content">
-                    <h3>Project Title 1</h3>
-                    <p>Brief description of your project. Explain what problem it solves and the technologies you used.</p>
-                    <div class="project-tags">
-                        <span class="tag">React</span>
-                        <span class="tag">Node.js</span>
-                        <span class="tag">MongoDB</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#">GitHub</a>
-                        <a href="#">Live Demo</a>
-                    </div>
-                </div>
-            </div>
+<section id="projects">
+    <h2>Projects</h2>
+    <p>List your notable projects along with descriptions and links if possible.</p>
+</section>
 
-            <!-- Project 2 -->
-            <div class="project-card">
-                <div class="project-image">Project Image 2</div>
-                <div class="project-content">
-                    <h3>Project Title 2</h3>
-                    <p>Brief description of your project. Explain what problem it solves and the technologies you used.</p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Flask</span>
-                        <span class="tag">MySQL</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#">GitHub</a>
-                        <a href="#">Live Demo</a>
-                    </div>
-                </div>
-            </div>
+<section id="certifications">
+    <h2>Certifications</h2>
+    <p>Include any certifications you have earned, along with details.</p>
+</section>
 
-            <!-- Project 3 -->
-            <div class="project-card">
-                <div class="project-image">Project Image 3</div>
-                <div class="project-content">
-                    <h3>Project Title 3</h3>
-                    <p>Brief description of your project. Explain what problem it solves and the technologies you used.</p>
-                    <div class="project-tags">
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">HTML/CSS</span>
-                        <span class="tag">API</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#">GitHub</a>
-                        <a href="#">Live Demo</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="education">
+    <h2>Education</h2>
+    <p>List your educational qualifications, institutions attended, and graduation years.</p>
+</section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications">
-        <h2 class="section-title">Certifications</h2>
-        <div class="certification-item">
-            <h3>Certification Title 1</h3>
-            <p><strong>Issuing Organization:</strong> Organization Name | <strong>Date:</strong> Month Year</p>
-        </div>
-        <div class="certification-item">
-            <h3>Certification Title 2</h3>
-            <p><strong>Issuing Organization:</strong> Organization Name | <strong>Date:</strong> Month Year</p>
-        </div>
-        <div class="certification-item">
-            <h3>Certification Title 3</h3>
-            <p><strong>Issuing Organization:</strong> Organization Name | <strong>Date:</strong> Month Year</p>
-        </div>
-    </section>
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Provide your contact information, social media links, or a contact form.</p>
+</section>
 
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <h2 class="section-title">Education</h2>
-        <div class="education-item">
-            <h3>Bachelor of Technology/Science in Computer Science</h3>
-            <p><strong>College/University Name</strong> | Graduation: Year</p>
-            <p>CGPA: X.XX | Relevant Coursework: Data Structures, Algorithms, Database Management</p>
-        </div>
-        <div class="education-item">
-            <h3>Higher Secondary Education (12th Grade)</h3>
-            <p><strong>School Name</strong> | Year</p>
-            <p>Percentage/Grade: XX%</p>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-content">
-            <p>I'm always interested in hearing about new projects and opportunities. Feel free to reach out!</p>
-            <div class="contact-info">
-                <a href="mailto:your.email@example.com" class="contact-link">📧 Email</a>
-                <a href="tel:+1234567890" class="contact-link">📱 Phone</a>
-                <a href="https://www.linkedin.com/in/yourprofile" class="contact-link">💼 LinkedIn</a>
-            </div>
-            <div class="social-links">
-                <a href="https://github.com/yourprofile" title="GitHub">GitHub</a>
-                <a href="https://linkedin.com/in/yourprofile" title="LinkedIn">LinkedIn</a>
-                <a href="https://twitter.com/yourprofile" title="Twitter">Twitter</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Sirisha. All rights reserved.</p>
-    </footer>
 </body>
 </html>
+
+       
